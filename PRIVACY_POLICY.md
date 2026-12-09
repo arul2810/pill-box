@@ -17,7 +17,7 @@ We do **not** collect any personal data. All information you enter into Pill Box
 Pill Box requests only the permissions required to deliver local medication reminders:
 
 - `POST_NOTIFICATIONS` — Shows reminders 1 hour before each meal deadline and every 10 minutes until you complete both check rounds.
-- `SCHEDULE_EXACT_ALARM` / `USE_EXACT_ALARM` — Schedules accurate local alarms for Morning, Afternoon, and Dinner medication windows.
+- `SCHEDULE_EXACT_ALARM` — Schedules accurate local alarms for Morning, Afternoon, and Dinner medication windows (falling back to standard Android alarms if exact alarms are disabled).
 - `RECEIVE_BOOT_COMPLETED` — Restores local alarms after your device restarts or time zone changes.
 - `VIBRATE` — Provides vibration feedback with reminder notifications.
 
