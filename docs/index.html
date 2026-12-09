@@ -41,6 +41,12 @@
       line-height: 1.6;
       margin: 0 0 26px;
     }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
     .btn {
       display: inline-block;
       background: #5b43c8;
@@ -50,6 +56,11 @@
       font-size: 1.05rem;
       padding: 14px 28px;
       border-radius: 999px;
+      min-width: 240px;
+    }
+    .btn-tonal {
+      background: #e8e0ff;
+      color: #1a0962;
     }
   </style>
 </head>
@@ -69,7 +80,10 @@
     <p>
       Simple, high-contrast daily medication reminders with extra-large swipeable cards, before &amp; after food schedules, and two-round dose verification.
     </p>
-    <a class="btn" href="./privacy-policy.html">Read Privacy Policy</a>
+    <div class="actions">
+      <a class="btn" href="./how-to-guide.html">How-To Guide</a>
+      <a class="btn btn-tonal" href="./privacy-policy.html">Read Privacy Policy</a>
+    </div>
   </main>
 </body>
 </html>

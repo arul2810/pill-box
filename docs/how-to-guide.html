@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How-To Guide — Pill Box</title>
+  <meta name="description" content="Step-by-step guide to using Pill Box for safe, easy daily medications." />
+  <style>
+    :root {
+      --bg: #f7f5fc;
+      --surface: #ffffff;
+      --surface-low: #f3f0fa;
+      --primary: #5b43c8;
+      --primary-container: #e8e0ff;
+      --on-primary-container: #1a0962;
+      --text: #1a1922;
+      --text-muted: #494657;
+      --border: #ddd7ec;
+      --shadow: 0 2px 12px rgba(26, 25, 34, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131218;
+        --surface: #1d1b24;
+        --surface-low: #272532;
+        --primary: #cbbfff;
+        --primary-container: #3a268c;
+        --on-primary-container: #e8e0ff;
+        --text: #e7e4f0;
+        --text-muted: #c2bdd1;
+        --border: #373447;
+        --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 18px;
+      padding: 32px 18px 64px;
+    }
+    .container { max-width: 820px; margin: 0 auto; }
+    header { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+    .logo { width: 56px; height: 56px; flex-shrink: 0; }
+    header h1 { margin: 0; font-size: 2rem; }
+    header p { margin: 4px 0 0; color: var(--text-muted); font-size: 1rem; }
+    .intro {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-radius: 26px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 24px 28px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .step-badge {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    h2 { margin: 0 0 10px; font-size: 1.4rem; }
+    p { margin: 0 0 12px; }
+    .tip {
+      background: var(--surface-low);
+      color: var(--text-muted);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.96rem;
+      margin: 0;
+    }
+    nav { margin-top: 28px; text-align: center; }
+    a { color: var(--primary); font-weight: 700; text-decoration: none; margin: 0 12px; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="108" height="108" rx="28" fill="#1D1433" />
+        <circle cx="48" cy="36" r="14" fill="#3E187A" />
+        <circle cx="38" cy="52" r="14" fill="#53229B" />
+        <circle cx="48" cy="68" r="14" fill="#6630B8" />
+        <circle cx="64" cy="64" r="14" fill="#7942CE" />
+        <circle cx="68" cy="48" r="14" fill="#8E5DE0" />
+        <circle cx="58" cy="34" r="14" fill="#A77DF0" />
+        <circle cx="54" cy="54" r="10" fill="#F7CF3D" />
+      </svg>
+      <div>
+        <h1>How to Use Pill Box</h1>
+        <p>Simple 6-step guide for daily medications</p>
+      </div>
+    </header>
+
+    <section class="intro">
+      <strong>Designed for clarity and peace of mind.</strong> Everything stays 100% private on your phone with extra-large text, high-contrast cards, and a two-round dose check.
+    </section>
+
+    <article class="step-card">
+      <span class="step-badge">STEP 1</span>
+      <h2>Add Your Medications</h2>
+      <p>Tap <strong>Edit Meds</strong> on the Home screen, then tap <strong>+ Add New Medication</strong>. Enter the medicine name, pick its <strong>mg</strong> dosage, and choose <strong>Morning</strong>, <strong>Afternoon</strong>, or <strong>Dinner</strong>.</p>
+      <p class="tip"><strong>Tip:</strong> Choose Before Food or After Food and add a short pill note (such as "1 small white tablet") so it is easy to recognize.</p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-badge">STEP 2</span>
+      <h2>Set Your Meal Times</h2>
+      <p>Tap <strong>Meal Times</strong> to customize your daily windows. Defaults are <strong>Before 10:30 AM</strong> (Morning), <strong>Before 2:00 PM</strong> (Afternoon), and <strong>Before 10:00 PM</strong> (Dinner).</p>
+      <p class="tip"><strong>Tip:</strong> Use the large <strong>-15m</strong> and <strong>+15m</strong> buttons or tap any time pill to pick an exact time.</p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-badge">STEP 3</span>
+      <h2>Start a Meal on Home</h2>
+      <p>Your Home screen lists every meal split into <strong>Before Food</strong> and <strong>After Food</strong>. Tap <strong>Start</strong> when it is time to take those pills.</p>
+      <p class="tip"><strong>Tip:</strong> Pill Box checks the clock first and warns you if you accidentally tap a meal outside its time window.</p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-badge">STEP 4</span>
+      <h2>Round 1: Gather Your Pills</h2>
+      <p>Large, colorful cards show one medication at a time with its exact <strong>mg</strong> dosage. Take each pill out of its bottle and swipe the card right—or tap <strong>Got Pill • Next</strong>.</p>
+      <p class="tip"><strong>Tip:</strong> Tap <strong>Previous</strong> anytime to review an earlier card.</p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-badge">STEP 5</span>
+      <h2>Round 2: Double-Check &amp; Take</h2>
+      <p>Once all pills are gathered, Round 2 turns green so you can double-check every pill in your hand against the name and <strong>mg</strong> dose before swallowing.</p>
+      <p class="tip"><strong>Tip:</strong> If anything looks unfamiliar, tap <strong>Wrong Pill?</strong> to pause safely and check the bottle label or call family.</p>
+    </article>
+
+    <article class="step-card">
+      <span class="step-badge">STEP 6</span>
+      <h2>Automatic Gentle Reminders</h2>
+      <p>Pill Box alerts you <strong>1 hour before</strong> each meal deadline and sends follow-up reminders <strong>every 10 minutes</strong> until you finish both check rounds.</p>
+      <p class="tip"><strong>Tip:</strong> Completing Round 2 automatically pauses reminders for that meal for the rest of the day.</p>
+    </article>
+
+    <nav>
+      <a href="./index.html">Home</a> &middot;
+      <a href="./privacy-policy.html">Privacy Policy</a>
+    </nav>
+  </main>
+</body>
+</html>

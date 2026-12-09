@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.AccessTime
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Restaurant
@@ -84,7 +85,8 @@ fun HomeScreen(
     onDismissSlotWarning: () -> Unit,
     onOverrideSlotWarning: () -> Unit,
     onOpenManageMedications: () -> Unit,
-    onOpenScheduleSettings: () -> Unit
+    onOpenScheduleSettings: () -> Unit,
+    onOpenHowToGuide: () -> Unit
 ) {
     val colors = MaterialTheme.colorScheme
     val semantic = PillBoxTheme.semantic
@@ -213,59 +215,87 @@ fun HomeScreen(
                 }
             }
 
-            // Modern Material 3 Pill Action Row: Filled Primary + Filled Tonal
+            // Modern Material 3 Pill Action Row: Filled Primary + Filled Tonal + How-To Guide
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    Button(
-                        onClick = onOpenManageMedications,
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(62.dp),
-                        shape = CircleShape,
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = colors.primary,
-                            contentColor = colors.onPrimary
-                        ),
-                        elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        Icon(
-                            imageVector = Icons.Rounded.Edit,
-                            contentDescription = null,
-                            modifier = Modifier.size(22.dp)
-                        )
-                        Spacer(modifier = Modifier.width(8.dp))
-                        Text(
-                            text = "Edit Meds",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            maxLines = 1
-                        )
+                        Button(
+                            onClick = onOpenManageMedications,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(62.dp),
+                            shape = CircleShape,
+                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = colors.primary,
+                                contentColor = colors.onPrimary
+                            ),
+                            elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Edit,
+                                contentDescription = null,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Edit Meds",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+                        }
+
+                        FilledTonalButton(
+                            onClick = onOpenScheduleSettings,
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(62.dp),
+                            shape = CircleShape,
+                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            colors = ButtonDefaults.filledTonalButtonColors(
+                                containerColor = colors.secondaryContainer,
+                                contentColor = colors.onSecondaryContainer
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Schedule,
+                                contentDescription = null,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = "Meal Times",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1
+                            )
+                        }
                     }
 
-                    FilledTonalButton(
-                        onClick = onOpenScheduleSettings,
+                    OutlinedButton(
+                        onClick = onOpenHowToGuide,
                         modifier = Modifier
-                            .weight(1f)
-                            .height(62.dp),
+                            .fillMaxWidth()
+                            .height(54.dp),
                         shape = CircleShape,
-                        contentPadding = PaddingValues(horizontal = 16.dp),
-                        colors = ButtonDefaults.filledTonalButtonColors(
-                            containerColor = colors.secondaryContainer,
-                            contentColor = colors.onSecondaryContainer
+                        border = BorderStroke(1.5.dp, colors.outlineVariant),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = colors.surfaceContainerLowest,
+                            contentColor = colors.primary
                         )
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Schedule,
+                            imageVector = Icons.Rounded.HelpOutline,
                             contentDescription = null,
                             modifier = Modifier.size(22.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "Meal Times",
+                            text = "How to Use Pill Box (Step-by-Step Guide)",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             maxLines = 1

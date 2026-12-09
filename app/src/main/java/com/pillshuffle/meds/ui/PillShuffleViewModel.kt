@@ -25,6 +25,7 @@ sealed interface AppScreen {
     ) : AppScreen
     data object ManageMedications : AppScreen
     data object ScheduleSettings : AppScreen
+    data object HowToGuide : AppScreen
 }
 
 data class SlotWarningPrompt(
@@ -61,6 +62,10 @@ class PillShuffleViewModel(application: Application) : AndroidViewModel(applicat
 
     fun openScheduleSettings() {
         _currentScreen.value = AppScreen.ScheduleSettings
+    }
+
+    fun openHowToGuide() {
+        _currentScreen.value = AppScreen.HowToGuide
     }
 
     /**

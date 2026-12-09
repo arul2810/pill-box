@@ -23,6 +23,7 @@ import com.pillshuffle.meds.ui.AppScreen
 import com.pillshuffle.meds.ui.PillShuffleViewModel
 import com.pillshuffle.meds.ui.screens.CardShuffleScreen
 import com.pillshuffle.meds.ui.screens.HomeScreen
+import com.pillshuffle.meds.ui.screens.HowToGuideScreen
 import com.pillshuffle.meds.ui.screens.ManageMedicationsScreen
 import com.pillshuffle.meds.ui.screens.ScheduleSettingsScreen
 import com.pillshuffle.meds.ui.theme.PillShuffleTheme
@@ -91,7 +92,8 @@ class MainActivity : ComponentActivity() {
                             onDismissSlotWarning = { viewModel.dismissSlotWarning() },
                             onOverrideSlotWarning = { viewModel.proceedWithSlotOverride() },
                             onOpenManageMedications = { viewModel.openManageMedications() },
-                            onOpenScheduleSettings = { viewModel.openScheduleSettings() }
+                            onOpenScheduleSettings = { viewModel.openScheduleSettings() },
+                            onOpenHowToGuide = { viewModel.openHowToGuide() }
                         )
                     }
 
@@ -123,6 +125,13 @@ class MainActivity : ComponentActivity() {
                             onUpdateSchedule = { viewModel.savePeriodSchedule(it) },
                             onResetDefaults = { viewModel.resetSchedulesToDefaults() },
                             onSendTestNotification = { viewModel.sendTestNotification(it) },
+                            onBack = { viewModel.navigateHome() }
+                        )
+                    }
+
+                    AppScreen.HowToGuide -> {
+                        HowToGuideScreen(
+                            onOpenManageMedications = { viewModel.openManageMedications() },
                             onBack = { viewModel.navigateHome() }
                         )
                     }
