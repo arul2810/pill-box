@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Pill Box</title>
+  <meta name="description" content="Privacy Policy for the Pill Box Android daily medication reminder app." />
+  <style>
+    :root {
+      --bg: #f7f5fc;
+      --surface: #ffffff;
+      --surface-tonal: #ede9f7;
+      --primary: #5b43c8;
+      --primary-container: #e8e0ff;
+      --on-primary-container: #1a0962;
+      --success-container: #d1f4e0;
+      --on-success-container: #063a22;
+      --warning-container: #ffecc4;
+      --on-warning-container: #472a00;
+      --text: #1a1922;
+      --text-muted: #494657;
+      --border: #ddd7ec;
+      --shadow: 0 2px 12px rgba(26, 25, 34, 0.06);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131218;
+        --surface: #1d1b24;
+        --surface-tonal: #272532;
+        --primary: #cbbfff;
+        --primary-container: #3a268c;
+        --on-primary-container: #e8e0ff;
+        --success-container: #0d472b;
+        --on-success-container: #c8f7db;
+        --warning-container: #4d3400;
+        --on-warning-container: #ffe7b0;
+        --text: #e7e4f0;
+        --text-muted: #c2bdd1;
+        --border: #373447;
+        --shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 12% 8%, rgba(139, 108, 240, 0.12), transparent 40%),
+                  radial-gradient(circle at 88% 92%, rgba(255, 206, 31, 0.10), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+      padding: 32px 18px 64px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .logo {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .meta {
+      margin: 4px 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .summary-banner {
+      background: var(--success-container);
+      color: var(--on-success-container);
+      border-radius: 24px;
+      padding: 20px 24px;
+      margin-bottom: 24px;
+      font-weight: 500;
+    }
+
+    .summary-banner strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .pill-tag {
+      display: inline-block;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 999px;
+      margin-right: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .disclaimer {
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-radius: 24px;
+      padding: 22px 26px;
+      margin-bottom: 20px;
+    }
+
+    .disclaimer h2 {
+      color: inherit;
+    }
+
+    a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 36px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 22px 20px;
+      }
+      header h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="108" height="108" rx="28" fill="#1D1433" />
+        <circle cx="48" cy="36" r="14" fill="#3E187A" />
+        <circle cx="38" cy="52" r="14" fill="#53229B" />
+        <circle cx="48" cy="68" r="14" fill="#6630B8" />
+        <circle cx="64" cy="64" r="14" fill="#7942CE" />
+        <circle cx="68" cy="48" r="14" fill="#8E5DE0" />
+        <circle cx="58" cy="34" r="14" fill="#A77DF0" />
+        <circle cx="54" cy="54" r="10" fill="#F7CF3D" />
+      </svg>
+      <div>
+        <h1>Pill Box Privacy Policy</h1>
+        <p class="meta">Effective Date: December 9, 2026 &middot; Android Package: <code>com.pillshuffle.meds</code></p>
+      </div>
+    </header>
+
+    <section class="summary-banner">
+      <strong>Your health data stays 100% on your device.</strong>
+      Pill Box does not collect, transmit, sell, or share any personal or medication information. There are no accounts, no cloud servers, no ads, and no analytics trackers.
+    </section>
+
+    <section class="card">
+      <h2>1. Information We Collect</h2>
+      <p>
+        <strong>We do not collect any personal data.</strong> All information you enter into Pill Box—including medication names, dosages (mg), pill notes, meal time schedules, and daily completion timestamps—is stored solely in local storage on your own Android device.
+      </p>
+      <p>
+        Pill Box does not require registration or sign-in, does not connect to external servers, and does not use third-party analytics, crash-reporting, or advertising SDKs.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>2. Device Permissions Used</h2>
+      <p>Pill Box requests only the minimum Android permissions needed to deliver reliable local medication reminders:</p>
+      <ul>
+        <li>
+          <span class="pill-tag">POST_NOTIFICATIONS</span>
+          Displays daily medication reminders 1 hour before each meal deadline and every 10 minutes until you complete your check rounds.
+        </li>
+        <li>
+          <span class="pill-tag">SCHEDULE_EXACT_ALARM</span>
+          <span class="pill-tag">USE_EXACT_ALARM</span>
+          Schedules accurate, on-time local alarms for Morning, Afternoon, and Dinner medication windows.
+        </li>
+        <li>
+          <span class="pill-tag">RECEIVE_BOOT_COMPLETED</span>
+          Automatically restores your local medication alarms after your phone restarts or time zone changes.
+        </li>
+        <li>
+          <span class="pill-tag">VIBRATE</span>
+          Provides tactile vibration alerts with medication reminder notifications.
+        </li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>3. Data Sharing &amp; Third Parties</h2>
+      <p>
+        Because Pill Box stores all information exclusively on your device and makes no network requests, <strong>zero data is shared with the developer or any third party</strong>.
+      </p>
+      <p>
+        If Android's built-in system backup is enabled on your device, your operating system may include local app preferences in your personal Google device backup according to your Android system settings.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>You have full control over all data stored in Pill Box at all times:</p>
+      <ul>
+        <li>Edit or remove any individual medication inside the app under <strong>Edit Meds</strong>.</li>
+        <li>Reset meal schedules anytime under <strong>Meal Times</strong>.</li>
+        <li>Permanently delete all stored data by clearing the app's storage in Android Settings or uninstalling Pill Box.</li>
+      </ul>
+    </section>
+
+    <section class="disclaimer">
+      <h2>5. Medical Disclaimer</h2>
+      <p>
+        Pill Box is a personal medication reminder and checklist tool designed to help organize daily routines. It is <strong>not a medical device</strong> and does not provide medical advice, diagnosis, or treatment. Always verify medication labels carefully and follow the guidance of your physician or pharmacist.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>6. Children's Privacy</h2>
+      <p>
+        Pill Box does not knowingly collect personal information from anyone, including children under the age of 13.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>7. Changes to This Privacy Policy</h2>
+      <p>
+        If we ever update how Pill Box handles data or permissions, we will update this page and revise the Effective Date above before releasing the updated app version.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>8. Contact Us</h2>
+      <p>
+        If you have any questions about this Privacy Policy or Pill Box, please contact:
+      </p>
+      <p>
+        <strong>Arul Prakash Samathuvamani</strong><br />
+        Email: <a href="mailto:arul2810@gmail.com">arul2810@gmail.com</a><br />
+        Repository: <a href="https://github.com/arul2810/pill-box">github.com/arul2810/pill-box</a>
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 Pill Box &middot; Built for clear, safe daily medication routines.
+    </footer>
+  </main>
+</body>
+</html>
