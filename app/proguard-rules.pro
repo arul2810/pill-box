@@ -1,0 +1,1 @@
+# Keep medication app classes
