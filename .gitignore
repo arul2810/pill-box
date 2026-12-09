@@ -8,8 +8,12 @@ captures/
 *.ap_
 *.dex
 
-# Local machine SDK path & IDE files
+# Local machine SDK path, signing keys & IDE files
 local.properties
+keystore/
+keystore.properties
+*.jks
+*.keystore
 .idea/
 *.iml
 .DS_Store
