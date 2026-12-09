@@ -155,21 +155,7 @@ class MedicationRepository private constructor(context: Context) {
     }
 
     private fun loadState(): AppDataState {
-        val initialized = prefs.getBoolean(KEY_INITIALIZED, false)
-        val meds = if (!initialized) {
-            val seeded = defaultStarterMedications()
-            val initialState = AppDataState(
-                medications = seeded,
-                schedules = AppDataState.defaultSchedules(),
-                completions = emptyMap()
-            )
-            persistState(initialState)
-            prefs.edit().putBoolean(KEY_INITIALIZED, true).apply()
-            return initialState
-        } else {
-            parseMedications(prefs.getString(KEY_MEDICATIONS, null))
-        }
-
+        val meds = parseMedications(prefs.getString(KEY_MEDICATIONS, null))
         val schedules = parseSchedules(prefs.getString(KEY_SCHEDULES, null))
         val completions = parseCompletions(prefs.getString(KEY_COMPLETIONS, null))
         return AppDataState(
@@ -292,93 +278,8 @@ class MedicationRepository private constructor(context: Context) {
         }.getOrElse { emptyMap() }
     }
 
-    private fun defaultStarterMedications(): List<Medication> = listOf(
-        Medication(
-            id = "seed-1",
-            name = "Levothyroxine",
-            dosageMg = "50",
-            period = MedicationPeriod.MORNING,
-            foodTiming = FoodTiming.BEFORE_FOOD,
-            note = "1 small white tablet with water",
-            colorIndex = 0
-        ),
-        Medication(
-            id = "seed-2",
-            name = "Omeprazole",
-            dosageMg = "20",
-            period = MedicationPeriod.MORNING,
-            foodTiming = FoodTiming.BEFORE_FOOD,
-            note = "1 purple capsule before breakfast",
-            colorIndex = 1
-        ),
-        Medication(
-            id = "seed-3",
-            name = "Metformin",
-            dosageMg = "500",
-            period = MedicationPeriod.MORNING,
-            foodTiming = FoodTiming.AFTER_FOOD,
-            note = "1 oval tablet right after breakfast",
-            colorIndex = 2
-        ),
-        Medication(
-            id = "seed-4",
-            name = "Vitamin D3",
-            dosageMg = "1000",
-            period = MedicationPeriod.MORNING,
-            foodTiming = FoodTiming.AFTER_FOOD,
-            note = "1 yellow softgel",
-            colorIndex = 3
-        ),
-        Medication(
-            id = "seed-5",
-            name = "Calcium Citrate",
-            dosageMg = "500",
-            period = MedicationPeriod.AFTERNOON,
-            foodTiming = FoodTiming.AFTER_FOOD,
-            note = "1 tablet with lunch",
-            colorIndex = 4
-        ),
-        Medication(
-            id = "seed-6",
-            name = "Aspirin Low Dose",
-            dosageMg = "75",
-            period = MedicationPeriod.AFTERNOON,
-            foodTiming = FoodTiming.AFTER_FOOD,
-            note = "1 tiny coated tablet",
-            colorIndex = 0
-        ),
-        Medication(
-            id = "seed-7",
-            name = "Glipizide",
-            dosageMg = "5",
-            period = MedicationPeriod.DINNER,
-            foodTiming = FoodTiming.BEFORE_FOOD,
-            note = "1 round tablet 30 min before dinner",
-            colorIndex = 1
-        ),
-        Medication(
-            id = "seed-8",
-            name = "Atorvastatin",
-            dosageMg = "20",
-            period = MedicationPeriod.DINNER,
-            foodTiming = FoodTiming.AFTER_FOOD,
-            note = "1 white oval tablet after dinner",
-            colorIndex = 2
-        ),
-        Medication(
-            id = "seed-9",
-            name = "Lisinopril",
-            dosageMg = "10",
-            period = MedicationPeriod.DINNER,
-            foodTiming = FoodTiming.AFTER_FOOD,
-            note = "1 pink tablet for blood pressure",
-            colorIndex = 3
-        )
-    )
-
     companion object {
         private const val PREFS_NAME = "pillshuffle_prefs_v1"
-        private const val KEY_INITIALIZED = "initialized"
         private const val KEY_MEDICATIONS = "medications"
         private const val KEY_SCHEDULES = "schedules"
         private const val KEY_COMPLETIONS = "completions"

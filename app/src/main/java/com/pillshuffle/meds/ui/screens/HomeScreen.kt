@@ -274,6 +274,49 @@ fun HomeScreen(
                 }
             }
 
+            if (appData.medications.isEmpty()) {
+                item {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(28.dp),
+                        color = colors.primaryContainer
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(22.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                text = "Welcome to Pill Box",
+                                style = MaterialTheme.typography.headlineMedium,
+                                color = colors.onPrimaryContainer
+                            )
+                            Text(
+                                text = "Add your daily medications and mg dosages for Morning, Afternoon, or Dinner to get started.",
+                                style = MaterialTheme.typography.bodyLarge,
+                                color = colors.onPrimaryContainer.copy(alpha = 0.88f)
+                            )
+                            Button(
+                                onClick = onOpenManageMedications,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(60.dp),
+                                shape = CircleShape,
+                                colors = ButtonDefaults.buttonColors(
+                                    containerColor = colors.primary,
+                                    contentColor = colors.onPrimary
+                                )
+                            ) {
+                                Text(
+                                    text = "+ Add Your First Medication",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
             item {
                 Text(
                     text = "TODAY'S SCHEDULE",
