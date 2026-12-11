@@ -11,20 +11,23 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowForward
+import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.AccessTime
+import androidx.compose.material.icons.rounded.Alarm
 import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.NightsStay
 import androidx.compose.material.icons.rounded.NotificationsActive
 import androidx.compose.material.icons.rounded.Restaurant
@@ -63,6 +66,7 @@ import com.pillshuffle.meds.model.FoodTiming
 import com.pillshuffle.meds.model.Medication
 import com.pillshuffle.meds.model.MedicationPeriod
 import com.pillshuffle.meds.model.PeriodSchedule
+import com.pillshuffle.meds.model.ReminderMode
 import com.pillshuffle.meds.model.TimeSlotStatus
 import com.pillshuffle.meds.model.formatTime12h
 import com.pillshuffle.meds.ui.SlotWarningPrompt
@@ -113,14 +117,20 @@ fun HomeScreen(
     }
 
     AmbientGlowBackground {
-        LazyColumn(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
                 .navigationBarsPadding(),
-            contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(18.dp)
+            contentAlignment = Alignment.TopCenter
         ) {
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 620.dp),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(18.dp)
+            ) {
             // Modern Material 3 Header with Flower Logo & Tonal Clock Pill
             item {
                 Row(
@@ -226,9 +236,9 @@ fun HomeScreen(
                             onClick = onOpenManageMedications,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(62.dp),
+                                .heightIn(min = 60.dp),
                             shape = CircleShape,
-                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = colors.primary,
                                 contentColor = colors.onPrimary
@@ -238,14 +248,15 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Edit,
                                 contentDescription = null,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier.size(20.dp)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Edit Meds",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                maxLines = 1
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
 
@@ -253,9 +264,9 @@ fun HomeScreen(
                             onClick = onOpenScheduleSettings,
                             modifier = Modifier
                                 .weight(1f)
-                                .height(62.dp),
+                                .heightIn(min = 60.dp),
                             shape = CircleShape,
-                            contentPadding = PaddingValues(horizontal = 16.dp),
+                            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
                             colors = ButtonDefaults.filledTonalButtonColors(
                                 containerColor = colors.secondaryContainer,
                                 contentColor = colors.onSecondaryContainer
@@ -264,14 +275,15 @@ fun HomeScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Schedule,
                                 contentDescription = null,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier.size(20.dp)
                             )
-                            Spacer(modifier = Modifier.width(8.dp))
+                            Spacer(modifier = Modifier.width(6.dp))
                             Text(
                                 text = "Meal Times",
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                maxLines = 1
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
                             )
                         }
                     }
@@ -280,8 +292,9 @@ fun HomeScreen(
                         onClick = onOpenHowToGuide,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(54.dp),
+                            .heightIn(min = 54.dp),
                         shape = CircleShape,
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
                         border = BorderStroke(1.5.dp, colors.outlineVariant),
                         colors = ButtonDefaults.outlinedButtonColors(
                             containerColor = colors.surfaceContainerLowest,
@@ -289,16 +302,17 @@ fun HomeScreen(
                         )
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.HelpOutline,
+                            imageVector = Icons.AutoMirrored.Rounded.HelpOutline,
                             contentDescription = null,
                             modifier = Modifier.size(22.dp)
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "How to Use Pill Box (Step-by-Step Guide)",
+                            text = "How to Use Pill Box (Guide)",
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
-                            maxLines = 1
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 }
@@ -329,8 +343,9 @@ fun HomeScreen(
                                 onClick = onOpenManageMedications,
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .height(60.dp),
+                                    .heightIn(min = 60.dp),
                                 shape = CircleShape,
+                                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = colors.primary,
                                     contentColor = colors.onPrimary
@@ -372,6 +387,7 @@ fun HomeScreen(
                     PeriodSummaryCard(
                         period = period,
                         schedule = schedule,
+                        reminderMode = appData.reminderMode,
                         timeStatus = timeCheck.status,
                         allCompleted = allDone,
                         beforeMeds = beforeMeds,
@@ -386,6 +402,7 @@ fun HomeScreen(
             }
 
             item { Spacer(modifier = Modifier.height(12.dp)) }
+        }
         }
     }
 
@@ -493,6 +510,7 @@ fun HomeScreen(
 private fun PeriodSummaryCard(
     period: MedicationPeriod,
     schedule: PeriodSchedule,
+    reminderMode: ReminderMode,
     timeStatus: TimeSlotStatus,
     allCompleted: Boolean,
     beforeMeds: List<Medication>,
@@ -615,24 +633,46 @@ private fun PeriodSummaryCard(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = schedule.formattedDeadline(),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = periodAccent,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 1
-                )
-                Text(
-                    text = schedule.formattedWindow(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = colors.onSurfaceVariant,
-                    maxLines = 1
-                )
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = schedule.formattedDeadline(),
+                        style = MaterialTheme.typography.titleMedium,
+                        color = periodAccent,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1
+                    )
+                    Text(
+                        text = schedule.formattedWindow(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = colors.onSurfaceVariant,
+                        maxLines = 1
+                    )
+                }
+                if (reminderMode == ReminderMode.ALARM) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Alarm,
+                            contentDescription = null,
+                            tint = colors.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Text(
+                            text = "Alarm set for ${schedule.formattedAlarmTime()}",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = colors.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1
+                        )
+                    }
+                }
             }
 
             // Before Food Sub-Card

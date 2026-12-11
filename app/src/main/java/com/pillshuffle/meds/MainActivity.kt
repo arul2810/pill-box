@@ -21,6 +21,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pillshuffle.meds.notifications.MedicationNotificationHelper
 import com.pillshuffle.meds.ui.AppScreen
 import com.pillshuffle.meds.ui.PillShuffleViewModel
+import com.pillshuffle.meds.ui.components.ReminderPreferenceDialog
 import com.pillshuffle.meds.ui.screens.CardShuffleScreen
 import com.pillshuffle.meds.ui.screens.HomeScreen
 import com.pillshuffle.meds.ui.screens.HowToGuideScreen
@@ -52,6 +53,7 @@ class MainActivity : ComponentActivity() {
                 val appData by viewModel.appData.collectAsStateWithLifecycle()
                 val currentScreen by viewModel.currentScreen.collectAsStateWithLifecycle()
                 val slotWarning by viewModel.slotWarning.collectAsStateWithLifecycle()
+                val reminderPrompt by viewModel.reminderPrompt.collectAsStateWithLifecycle()
 
                 var hasNotifPermission by remember {
                     mutableStateOf(MedicationNotificationHelper.hasNotificationPermission(this))
@@ -122,9 +124,11 @@ class MainActivity : ComponentActivity() {
                     AppScreen.ScheduleSettings -> {
                         ScheduleSettingsScreen(
                             schedules = appData.schedules,
+                            reminderMode = appData.reminderMode,
+                            onChangeReminderMode = { viewModel.setReminderMode(it) },
                             onUpdateSchedule = { viewModel.savePeriodSchedule(it) },
                             onResetDefaults = { viewModel.resetSchedulesToDefaults() },
-                            onSendTestNotification = { viewModel.sendTestNotification(it) },
+                            onSendTestReminder = { viewModel.sendTestReminder(it) },
                             onBack = { viewModel.navigateHome() }
                         )
                     }
@@ -135,6 +139,21 @@ class MainActivity : ComponentActivity() {
                             onBack = { viewModel.navigateHome() }
                         )
                     }
+                }
+
+                // Prompt on first launch AND after every medication add/edit
+                val prompt = reminderPrompt
+                if (prompt != null) {
+                    ReminderPreferenceDialog(
+                        isFirstLaunch = prompt.isFirstLaunch,
+                        focusPeriod = prompt.focusPeriod,
+                        medicationName = prompt.medicationName,
+                        currentMode = appData.reminderMode,
+                        currentSchedules = appData.schedules,
+                        onConfirm = { mode, updatedSchedules ->
+                            viewModel.saveReminderPreference(mode, updatedSchedules)
+                        }
+                    )
                 }
             }
         }

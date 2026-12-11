@@ -6,6 +6,7 @@ import com.pillshuffle.meds.model.FoodTiming
 import com.pillshuffle.meds.model.Medication
 import com.pillshuffle.meds.model.MedicationPeriod
 import com.pillshuffle.meds.model.PeriodSchedule
+import com.pillshuffle.meds.model.ReminderMode
 import com.pillshuffle.meds.model.formatTime12h
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +20,9 @@ import java.util.UUID
 data class AppDataState(
     val medications: List<Medication> = emptyList(),
     val schedules: Map<MedicationPeriod, PeriodSchedule> = defaultSchedules(),
-    val completions: Map<String, CompletionRecord> = emptyMap()
+    val completions: Map<String, CompletionRecord> = emptyMap(),
+    val reminderMode: ReminderMode = ReminderMode.NOTIFICATION,
+    val hasChosenReminderPreference: Boolean = false
 ) {
     fun medicationsFor(period: MedicationPeriod, foodTiming: FoodTiming): List<Medication> =
         medications.filter { it.period == period && it.foodTiming == foodTiming }
@@ -114,6 +117,20 @@ class MedicationRepository private constructor(context: Context) {
         saveAndEmit(current.copy(schedules = updated))
     }
 
+    fun updateReminderPreference(
+        mode: ReminderMode,
+        updatedSchedules: Map<MedicationPeriod, PeriodSchedule>? = null
+    ) {
+        val current = _state.value
+        saveAndEmit(
+            current.copy(
+                reminderMode = mode,
+                schedules = updatedSchedules ?: current.schedules,
+                hasChosenReminderPreference = true
+            )
+        )
+    }
+
     fun resetSchedulesToDefault() {
         val current = _state.value
         saveAndEmit(current.copy(schedules = AppDataState.defaultSchedules()))
@@ -158,10 +175,16 @@ class MedicationRepository private constructor(context: Context) {
         val meds = parseMedications(prefs.getString(KEY_MEDICATIONS, null))
         val schedules = parseSchedules(prefs.getString(KEY_SCHEDULES, null))
         val completions = parseCompletions(prefs.getString(KEY_COMPLETIONS, null))
+        val mode = prefs.getString(KEY_REMINDER_MODE, null)
+            ?.let { runCatching { ReminderMode.valueOf(it) }.getOrNull() }
+            ?: ReminderMode.NOTIFICATION
+        val hasChosen = prefs.getBoolean(KEY_HAS_CHOSEN_REMINDER, false)
         return AppDataState(
             medications = meds,
             schedules = schedules,
-            completions = completions
+            completions = completions,
+            reminderMode = mode,
+            hasChosenReminderPreference = hasChosen
         )
     }
 
@@ -191,6 +214,8 @@ class MedicationRepository private constructor(context: Context) {
                         put("startMinute", sch.startMinute)
                         put("endHour", sch.endHour)
                         put("endMinute", sch.endMinute)
+                        put("alarmHour", sch.alarmHour)
+                        put("alarmMinute", sch.alarmMinute)
                     }
                 )
             }
@@ -217,6 +242,8 @@ class MedicationRepository private constructor(context: Context) {
             .putString(KEY_MEDICATIONS, medsJson.toString())
             .putString(KEY_SCHEDULES, schedulesJson.toString())
             .putString(KEY_COMPLETIONS, completionsJson.toString())
+            .putString(KEY_REMINDER_MODE, state.reminderMode.name)
+            .putBoolean(KEY_HAS_CHOSEN_REMINDER, state.hasChosenReminderPreference)
             .apply()
     }
 
@@ -252,7 +279,9 @@ class MedicationRepository private constructor(context: Context) {
                     startHour = obj.optInt("startHour", period.defaultStartHour),
                     startMinute = obj.optInt("startMinute", period.defaultStartMinute),
                     endHour = obj.optInt("endHour", period.defaultEndHour),
-                    endMinute = obj.optInt("endMinute", period.defaultEndMinute)
+                    endMinute = obj.optInt("endMinute", period.defaultEndMinute),
+                    alarmHour = obj.optInt("alarmHour", period.defaultAlarmHour),
+                    alarmMinute = obj.optInt("alarmMinute", period.defaultAlarmMinute)
                 )
             }
         }
@@ -283,6 +312,8 @@ class MedicationRepository private constructor(context: Context) {
         private const val KEY_MEDICATIONS = "medications"
         private const val KEY_SCHEDULES = "schedules"
         private const val KEY_COMPLETIONS = "completions"
+        private const val KEY_REMINDER_MODE = "reminder_mode"
+        private const val KEY_HAS_CHOSEN_REMINDER = "has_chosen_reminder_pref"
 
         @Volatile
         private var instance: MedicationRepository? = null

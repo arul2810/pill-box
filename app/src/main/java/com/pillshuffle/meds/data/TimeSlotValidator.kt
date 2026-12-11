@@ -1,6 +1,7 @@
 package com.pillshuffle.meds.data
 
 import com.pillshuffle.meds.model.PeriodSchedule
+import com.pillshuffle.meds.model.ReminderMode
 import com.pillshuffle.meds.model.TimeSlotCheckResult
 import com.pillshuffle.meds.model.TimeSlotStatus
 import java.time.LocalDate
@@ -33,34 +34,38 @@ object TimeSlotValidator {
     }
 
     /**
-     * Computes the next notification timestamp (epoch millis) for a period.
+     * Computes the next reminder or alarm timestamp (epoch millis) for a period.
      *
      * Rules:
-     * - If the period is already completed today -> schedule for tomorrow at (deadline - 1 hour).
-     * - If not completed today and current time is before (deadline - 1 hour) -> schedule today at (deadline - 1 hour).
-     * - If not completed today and current time is at or after (deadline - 1 hour):
-     *   - Schedule the next 10-minute reminder today (aligned or +10 min from now) as long as it's still today.
-     *   - If +10 min crosses midnight -> schedule tomorrow at (deadline - 1 hour).
+     * - Base start time is (deadline - 1 hour) for [ReminderMode.NOTIFICATION],
+     *   or the user-defined [PeriodSchedule.alarmTime] for [ReminderMode.ALARM].
+     * - If the period is already completed today -> schedule for tomorrow at base start time.
+     * - If not completed today and current time is before base start time -> schedule today at base start time.
+     * - If not completed today and current time is at or after base start time:
+     *   - Schedule the next 10-minute follow-up today as long as it's still today.
+     *   - If +10 min crosses midnight -> schedule tomorrow at base start time.
      */
     fun computeNextReminderMillis(
         schedule: PeriodSchedule,
         isCompletedToday: Boolean,
+        reminderMode: ReminderMode = ReminderMode.NOTIFICATION,
         nowDateTime: LocalDateTime = LocalDateTime.now(),
         zoneId: ZoneId = ZoneId.systemDefault()
     ): Long {
         val today = nowDateTime.toLocalDate()
-        val firstReminderToday = LocalDateTime.of(today, schedule.firstReminderTime)
-        val firstReminderTomorrow = LocalDateTime.of(today.plusDays(1), schedule.firstReminderTime)
+        val triggerTime = schedule.triggerStartTime(reminderMode)
+        val firstTriggerToday = LocalDateTime.of(today, triggerTime)
+        val firstTriggerTomorrow = LocalDateTime.of(today.plusDays(1), triggerTime)
 
         val targetDateTime = when {
-            isCompletedToday -> firstReminderTomorrow
-            nowDateTime.isBefore(firstReminderToday) -> firstReminderToday
+            isCompletedToday -> firstTriggerTomorrow
+            nowDateTime.isBefore(firstTriggerToday) -> firstTriggerToday
             else -> {
                 val nextRepeat = nowDateTime.plusMinutes(REMINDER_REPEAT_MINUTES).withSecond(0).withNano(0)
                 if (nextRepeat.toLocalDate() == today) {
                     nextRepeat
                 } else {
-                    firstReminderTomorrow
+                    firstTriggerTomorrow
                 }
             }
         }
@@ -68,16 +73,16 @@ object TimeSlotValidator {
     }
 
     /**
-     * Returns whether a reminder fired right now should actually alert the user
-     * (true only if period is incomplete today and current time is at/after 1 hour before deadline).
+     * Returns whether a reminder/alarm fired right now should alert the user.
      */
     fun shouldNotifyNow(
         schedule: PeriodSchedule,
         isCompletedToday: Boolean,
+        reminderMode: ReminderMode = ReminderMode.NOTIFICATION,
         nowTime: LocalTime = LocalTime.now()
     ): Boolean {
         if (isCompletedToday) return false
-        return !nowTime.isBefore(schedule.firstReminderTime)
+        return !nowTime.isBefore(schedule.triggerStartTime(reminderMode))
     }
 
     fun todayIso(date: LocalDate = LocalDate.now()): String = date.toString()

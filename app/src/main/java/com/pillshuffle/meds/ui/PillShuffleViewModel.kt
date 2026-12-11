@@ -9,6 +9,7 @@ import com.pillshuffle.meds.model.FoodTiming
 import com.pillshuffle.meds.model.Medication
 import com.pillshuffle.meds.model.MedicationPeriod
 import com.pillshuffle.meds.model.PeriodSchedule
+import com.pillshuffle.meds.model.ReminderMode
 import com.pillshuffle.meds.model.TimeSlotCheckResult
 import com.pillshuffle.meds.notifications.MedicationAlarmScheduler
 import com.pillshuffle.meds.notifications.MedicationNotificationHelper
@@ -34,6 +35,12 @@ data class SlotWarningPrompt(
     val checkResult: TimeSlotCheckResult
 )
 
+data class ReminderPromptState(
+    val isFirstLaunch: Boolean,
+    val focusPeriod: MedicationPeriod? = null,
+    val medicationName: String? = null
+)
+
 class PillShuffleViewModel(application: Application) : AndroidViewModel(application) {
 
     private val appContext = application.applicationContext
@@ -46,6 +53,15 @@ class PillShuffleViewModel(application: Application) : AndroidViewModel(applicat
 
     private val _slotWarning = MutableStateFlow<SlotWarningPrompt?>(null)
     val slotWarning: StateFlow<SlotWarningPrompt?> = _slotWarning.asStateFlow()
+
+    private val _reminderPrompt = MutableStateFlow<ReminderPromptState?>(
+        if (!repository.state.value.hasChosenReminderPreference) {
+            ReminderPromptState(isFirstLaunch = true)
+        } else {
+            null
+        }
+    )
+    val reminderPrompt: StateFlow<ReminderPromptState?> = _reminderPrompt.asStateFlow()
 
     init {
         MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
@@ -68,11 +84,27 @@ class PillShuffleViewModel(application: Application) : AndroidViewModel(applicat
         _currentScreen.value = AppScreen.HowToGuide
     }
 
-    /**
-     * Checks whether the current time is within the selected period's time slot.
-     * If within the time slot, immediately opens the Card Shuffle slider.
-     * Otherwise, displays a big elder-friendly warning dialog explaining the time mismatch.
-     */
+    fun openReminderPrompt(focusPeriod: MedicationPeriod? = null) {
+        _reminderPrompt.value = ReminderPromptState(
+            isFirstLaunch = false,
+            focusPeriod = focusPeriod
+        )
+    }
+
+    fun saveReminderPreference(
+        mode: ReminderMode,
+        updatedSchedules: Map<MedicationPeriod, PeriodSchedule>
+    ) {
+        repository.updateReminderPreference(mode, updatedSchedules)
+        _reminderPrompt.value = null
+        MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
+    }
+
+    fun setReminderMode(mode: ReminderMode) {
+        repository.updateReminderPreference(mode)
+        MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
+    }
+
     fun onPeriodSlotClicked(
         period: MedicationPeriod,
         foodTiming: FoodTiming,
@@ -113,14 +145,15 @@ class PillShuffleViewModel(application: Application) : AndroidViewModel(applicat
         MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
     }
 
-    fun resetSlotCompletion(period: MedicationPeriod, foodTiming: FoodTiming) {
-        repository.clearCompletionToday(period, foodTiming)
-        MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
-    }
-
     fun saveMedication(medication: Medication) {
         repository.upsertMedication(medication)
         MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
+        // Ask the user how they would like to be reminded after every medication add/edit
+        _reminderPrompt.value = ReminderPromptState(
+            isFirstLaunch = false,
+            focusPeriod = medication.period,
+            medicationName = medication.name
+        )
     }
 
     fun deleteMedication(medicationId: String) {
@@ -138,7 +171,7 @@ class PillShuffleViewModel(application: Application) : AndroidViewModel(applicat
         MedicationAlarmScheduler.syncAllAlarms(appContext, repository.state.value)
     }
 
-    fun sendTestNotification(period: MedicationPeriod) {
+    fun sendTestReminder(period: MedicationPeriod) {
         val state = repository.state.value
         val schedule = state.schedules[period] ?: PeriodSchedule(period)
         val meds = state.medicationsForPeriod(period).ifEmpty {
@@ -151,17 +184,20 @@ class PillShuffleViewModel(application: Application) : AndroidViewModel(applicat
                 )
             )
         }
-        MedicationNotificationHelper.showReminderNotification(
+        MedicationNotificationHelper.showReminder(
             context = appContext,
             period = period,
             schedule = schedule,
             pendingMeds = meds,
+            reminderMode = state.reminderMode,
             isTest = true
         )
     }
 
     fun openFromNotification(periodName: String?, foodTimingName: String?) {
         val period = periodName?.let { runCatching { MedicationPeriod.valueOf(it) }.getOrNull() } ?: return
+        MedicationNotificationHelper.cancelPeriodNotification(appContext, period)
+        MedicationNotificationHelper.cancelTestNotification(appContext)
         val food = foodTimingName?.let { runCatching { FoodTiming.valueOf(it) }.getOrNull() }
             ?: if (repository.state.value.medicationsFor(period, FoodTiming.BEFORE_FOOD).isNotEmpty()) {
                 FoodTiming.BEFORE_FOOD

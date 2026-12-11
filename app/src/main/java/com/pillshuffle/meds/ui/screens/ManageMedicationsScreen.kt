@@ -12,11 +12,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
@@ -50,6 +52,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
@@ -76,12 +79,18 @@ fun ManageMedicationsScreen(
     var pendingDelete by remember { mutableStateOf<Medication?>(null) }
 
     AmbientGlowBackground {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .navigationBarsPadding()
+                .navigationBarsPadding(),
+            contentAlignment = Alignment.TopCenter
         ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 620.dp)
+            ) {
             // Top bar
             Row(
                 modifier = Modifier
@@ -114,19 +123,23 @@ fun ManageMedicationsScreen(
 
                 Text(
                     text = "Medications",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = colors.onBackground
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
             }
 
-            // Huge M3 Pill CTA
+            // Huge M3 Pill CTA (responsive heightIn for large accessibility font scales)
             Button(
                 onClick = { isAddingNew = true },
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp)
-                    .height(64.dp),
+                    .heightIn(min = 64.dp),
                 shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = colors.primary,
                     contentColor = colors.onPrimary
@@ -196,6 +209,7 @@ fun ManageMedicationsScreen(
                 }
 
                 item { Spacer(modifier = Modifier.height(20.dp)) }
+            }
             }
         }
     }
@@ -347,8 +361,9 @@ private fun MedicationManageCard(
                     onClick = onEdit,
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp),
+                        .heightIn(min = 54.dp),
                     shape = CircleShape,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = colors.primaryContainer,
                         contentColor = colors.onPrimaryContainer
@@ -359,16 +374,17 @@ private fun MedicationManageCard(
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Edit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Edit", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
 
                 FilledTonalButton(
                     onClick = onDelete,
                     modifier = Modifier
                         .weight(1f)
-                        .height(54.dp),
+                        .heightIn(min = 54.dp),
                     shape = CircleShape,
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
                         containerColor = colors.errorContainer,
                         contentColor = colors.onErrorContainer
@@ -379,8 +395,8 @@ private fun MedicationManageCard(
                         contentDescription = null,
                         modifier = Modifier.size(20.dp)
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Text("Delete", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text("Delete", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, maxLines = 1)
                 }
             }
         }
@@ -654,8 +670,9 @@ private fun MedicationEditorDialog(
                     },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(66.dp),
+                        .heightIn(min = 64.dp),
                     shape = CircleShape,
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = colors.primary,
                         contentColor = colors.onPrimary
@@ -672,8 +689,9 @@ private fun MedicationEditorDialog(
                     onClick = onDismiss,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(56.dp),
-                    shape = CircleShape
+                        .heightIn(min = 56.dp),
+                    shape = CircleShape,
+                    contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
                 ) {
                     Text("Cancel", style = MaterialTheme.typography.titleMedium)
                 }

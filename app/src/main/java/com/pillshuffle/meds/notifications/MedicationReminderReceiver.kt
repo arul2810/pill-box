@@ -19,25 +19,39 @@ class MedicationReminderReceiver : BroadcastReceiver() {
         val state = repo.state.value
         val schedule = state.schedules[period] ?: return
 
+        // Handle Snooze 10 Min action from an Alarm notification
+        if (intent.action == MedicationAlarmScheduler.ACTION_SNOOZE_ALARM) {
+            MedicationNotificationHelper.cancelPeriodNotification(context, period)
+            MedicationNotificationHelper.cancelTestNotification(context)
+            val snoozeAtMillis = System.currentTimeMillis() + TimeSlotValidator.REMINDER_REPEAT_MINUTES * 60_000L
+            MedicationAlarmScheduler.scheduleAlarmAt(context, period, snoozeAtMillis, state.reminderMode)
+            return
+        }
+
         val isCompletedToday = state.isPeriodFullyCompletedToday(period)
         val pendingMeds = state.pendingMedicationsForPeriodToday(period)
         val now = LocalDateTime.now()
 
-        if (!isCompletedToday && pendingMeds.isNotEmpty() && TimeSlotValidator.shouldNotifyNow(schedule, false, now.toLocalTime())) {
-            MedicationNotificationHelper.showReminderNotification(
+        if (
+            !isCompletedToday &&
+            pendingMeds.isNotEmpty() &&
+            TimeSlotValidator.shouldNotifyNow(schedule, false, state.reminderMode, now.toLocalTime())
+        ) {
+            MedicationNotificationHelper.showReminder(
                 context = context,
                 period = period,
                 schedule = schedule,
-                pendingMeds = pendingMeds
+                pendingMeds = pendingMeds,
+                reminderMode = state.reminderMode
             )
         }
 
-        // Schedule next trigger: +10 minutes if still incomplete today, or tomorrow's 1-hour-before reminder if done.
         val nextTriggerMillis = TimeSlotValidator.computeNextReminderMillis(
             schedule = schedule,
             isCompletedToday = isCompletedToday || pendingMeds.isEmpty(),
+            reminderMode = state.reminderMode,
             nowDateTime = now
         )
-        MedicationAlarmScheduler.scheduleAlarmAt(context, period, nextTriggerMillis)
+        MedicationAlarmScheduler.scheduleAlarmAt(context, period, nextTriggerMillis, state.reminderMode)
     }
 }

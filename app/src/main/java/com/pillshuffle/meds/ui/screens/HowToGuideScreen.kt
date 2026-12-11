@@ -11,11 +11,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
@@ -105,9 +107,9 @@ fun HowToGuideScreen(
             containerColor = semantic.successContainer
         ),
         GuideStep(
-            title = "Automatic Gentle Reminders",
-            description = "Pill Box notifies you 1 hour before each meal deadline and sends a reminder every 10 minutes until you finish both check rounds.",
-            tip = "Once you finish Round 2, alerts for that meal automatically pause for the rest of the day.",
+            title = "Choose Notifications or Loud Alarm",
+            description = "Pick gentle notifications (1 hour before each meal deadline) or a continuous loud alarm at the exact time you set for each meal.",
+            tip = "You can switch between Notifications and Loud Alarm or change alarm times anytime in Meal Times—and whenever you add or edit a medication.",
             icon = Icons.Rounded.NotificationsActive,
             accentColor = semantic.warning,
             containerColor = semantic.warningContainer
@@ -115,12 +117,18 @@ fun HowToGuideScreen(
     )
 
     AmbientGlowBackground {
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .statusBarsPadding()
-                .navigationBarsPadding()
+                .navigationBarsPadding(),
+            contentAlignment = Alignment.TopCenter
         ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .widthIn(max = 620.dp)
+            ) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -152,8 +160,10 @@ fun HowToGuideScreen(
 
                 Text(
                     text = "How-To Guide",
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = colors.onBackground
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.onBackground,
+                    maxLines = 1
                 )
             }
 
@@ -230,6 +240,7 @@ fun HowToGuideScreen(
                         }
                     }
                 }
+            }
             }
         }
     }
